@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* Light theme variables */
+:root {
+  --background: 240 10% 96.1%;
+  --foreground: 240 10% 3.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 3.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 3.9%;
+  --primary: 142.1 76.2% 36.3%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 4.8% 95.9%;
+  --secondary-foreground: 240 5.9% 10%;
+  --muted: 240 4.8% 95.9%;
+  --muted-foreground: 240 3.8% 46.1%;
+  --accent: 240 4.8% 95.9%;
+  --accent-foreground: 240 5.9% 10%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 5.9% 90%;
+  --input: 240 5.9% 90%;
+  --ring: 142.1 76.2% 36.3%;
+  --radius: 0.5rem;
+
+  --forest-green: #34C759;
+  --forest-green-light: #30B050;
+  --dark-card: #2C2C2C;
+  --dark-card-foreground: #FFFFFF;
+}
+
+/* Dark theme variables */
+.dark {
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 15%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 15%;
+  --popover-foreground: 0 0% 100%;
+  --secondary: 240 3.7% 15.9%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 65%;
+  --accent: 240 3.7% 15.9%;
+  --accent-foreground: 0 0% 100%;
+  --border: 240 3.7% 30%;
+  --input: 240 3.7% 30%;
+  --ring: 142.1 76.2% 36.3%;
+}
+
+/* Base */
+body {
+  @apply bg-background text-foreground;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Utilities */
+.forest-green { background-color: var(--forest-green); }
+.text-forest-green { color: var(--forest-green); }
+.border-forest-green { border-color: var(--forest-green); }
+.hover\:bg-forest-green-light:hover { background-color: var(--forest-green-light); }
+.gradient-forest { background: linear-gradient(135deg, #34C759 0%, #2E8B57 50%, #34C759 100%); }
+
+/* Glass cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.glass-card-dark {
+  background: rgba(44, 44, 44, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Quiz option selected */
+.quiz-option-selected {
+  background-color: #eaf8e9 !important;
+  border-color: var(--forest-green) !important;
+  color: var(--foreground) !important;
+}
+.quiz-option-selected span { color: var(--foreground) !important; }
+
+/* Native select */
+select {
+  background-color: #ffffff !important;
+  color: #1B1B1B !important;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+}
+select option {
+  background-color: #ffffff !important;
+  color: #1B1B1B !important;
+}
+select option:hover,
+select option:checked {
+  background-color: hsl(var(--secondary)) !important;
+  color: #000000 !important;
+}
+
+/* React-Select global overrides (for BEM classes) */
+.react-select__control {
+  background-color: hsl(var(--card)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+.react-select__menu {
+  background-color: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: var(--radius) !important;
+  z-index: 9999 !important;
+}
+.react-select__menu-list { background-color: hsl(var(--card)) !important; }
+.react-select__option {
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+.react-select__option--is-focused { background-color: hsl(var(--secondary)) !important; }
+.react-select__option--is-selected {
+  background-color: var(--forest-green) !important;
+  color: #ffffff !important;
+}
+
+/* React-Select portal hard override (beats inline styles) */
+[data-rsportal], /* if using menuPortalTarget */
+.react-select__menu-portal,
+.react-select__menu-portal * {
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--card-foreground)) !important;
+}
+
+/* Radix dropdown override to guarantee solid bg */
+[data-radix-popper-content-wrapper],
+[data-radix-popper-content-wrapper] > div {
+  background-color: hsl(var(--card)) !important;
+  color: hsl(var(--card-foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
